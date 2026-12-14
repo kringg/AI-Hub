@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Hub</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" type="module"></script>
+</head>
+<body>
+  <header><img src="icons/icon-32.png" alt="" width="20" height="20"> <strong>AI Hub</strong></header>
+
+  <section id="unpaired" hidden>
+    <p id="unpaired-note">Pair this Chrome profile with one of your AI Hub accounts. Get a code from the dashboard under Settings → <em>Pair a Chrome profile</em>.</p>
+    <form id="pair-form">
+      <label>Pairing code <input id="code" autocomplete="off" placeholder="ABCD-EFGH" maxlength="12" required></label>
+      <label>Name for this browser <input id="label" maxlength="60" placeholder="e.g. MacBook, Work profile"></label>
+      <button type="submit">Pair</button>
+    </form>
+  </section>
+
+  <section id="paired" hidden>
+    <div class="acct"><span id="dot" class="dot"></span><span>Paired as <strong id="acct-name"></strong></span></div>
+    <dl>
+      <dt>Last sync</dt><dd id="last-sync">–</dd>
+      <dt>Status</dt><dd id="problem">OK</dd>
+    </dl>
+    <div class="actions">
+      <button id="sync" type="button">Sync now</button>
+      <a id="dashboard" target="_blank" rel="noopener">Open dashboard</a>
+    </div>
+    <button id="unpair" type="button" class="link">Unpair this browser</button>
+  </section>
+
+  <p id="msg" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,29 @@
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+
+# HTTPS only. Built from the original request line so internal rewrites never leak into the URL.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{THE_REQUEST} ^\S+\s+(/\S*)
+RewriteRule ^ https://%{HTTP_HOST}%1 [R=301,L,NE]
+
+# All API calls go through the PHP front controller.
+RewriteRule ^api/ api.php [L,QSA]
+
+# Nothing else is dynamic: unknown paths are 404s.
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Robots-Tag "noindex, nofollow"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    <FilesMatch "\.(html|js|css|webmanifest)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <FilesMatch "\.html$">
+        Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+    </FilesMatch>
+</IfModule>

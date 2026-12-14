@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AI Hub">
+  <title>AI Hub</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/img/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="boot" class="boot">Loading…</div>
+
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="login-card" autocomplete="on">
+      <img src="/img/icon-192.png" alt="" width="56" height="56">
+      <h1>AI Hub</h1>
+      <p id="login-note" class="muted">Sign in to see your Claude sessions and projects.</p>
+      <label>Login <input id="login-name" name="username" autocomplete="username" required></label>
+      <label>Password <input id="login-password" name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primary">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <div class="brand"><img src="/img/icon-192.png" alt="" width="28" height="28"><span>AI Hub</span></div>
+      <div class="top-actions">
+        <button id="sync-btn" class="ghost" type="button" title="Ask each paired Chrome profile to re-sync, then refresh">Sync</button>
+        <button id="settings-btn" class="ghost" type="button">Settings</button>
+      </div>
+    </header>
+    <div id="banners" class="banners"></div>
+    <main id="list" class="list" aria-live="polite"></main>
+    <footer class="foot muted" id="foot"></footer>
+  </div>
+
+  <dialog id="settings" class="settings" aria-labelledby="settings-title">
+    <div class="settings-head">
+      <h2 id="settings-title">Settings</h2>
+      <button type="button" class="ghost" id="settings-close" aria-label="Close settings">Close</button>
+    </div>
+    <div id="settings-body"></div>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>

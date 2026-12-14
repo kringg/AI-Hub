@@ -1,0 +1,13 @@
+# Server-local settings and data live only on the host, never in the repo.
+server/config.php
+server/app/config.php
+server/data/
+data/
+*.sqlite
+*.sqlite-*
+
+# Build output
+*.zip
+
+# OS / editor clutter
+.DS_Store
